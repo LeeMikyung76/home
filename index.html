@@ -94,11 +94,17 @@ a{color:inherit}
 
 <style>
 footer{border-top:2px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;padding-block:20px 32px;font-size:14px;color:var(--mute)}
+footer .wrap{display:grid;gap:10px;padding-block:24px 36px;font-size:14px;color:var(--mute);max-width:1180px}
+footer p{margin:0;max-width:62em;word-break:keep-all;overflow-wrap:anywhere}
+footer .copy{font-weight:600;color:var(--ink)}
+footer a{color:var(--leaf);font-weight:600;text-underline-offset:3px}
+footer a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 </style>
 <footer><div class="wrap">
-  <span>springmk.net</span>
-  <span>새 자료가 생기면 이곳에 하나씩 더해집니다.</span>
+  <p class="copy">© 2026 springmk</p>
+  <p>이 사이트의 수업 자료와 앱은 비영리 교육 목적이라면 출처를 밝히고 자유롭게 사용하실 수 있습니다. 상업적 이용이나 수정 후 재배포는 제작자에게 먼저 문의해 주세요.</p>
+  <p>퍼즐과 앱에 쓰인 수학 단서는 교육과정과 교과서 학습 내용을 바탕으로 새로 구성했으며, 맛집 정보는 공개된 지도 서비스를 참고했습니다. 상호와 지도 서비스의 명칭은 각 소유자에게 권리가 있습니다.</p>
+  <p>제작·문의: <a id="mail" href="#">이메일 보내기</a></p>
 </div></footer>
 
 <script>
@@ -114,6 +120,7 @@ const P=[
   d:'태백의 식당 11곳과 카페 3곳. 목록으로 고르고, 지도로 위치를 보고, 네이버·구글 지도로 바로 길을 찾아요.',tags:['식당','카페','목록·지도'],
   pic:`<svg viewBox="0 0 160 90"><path d="M8 70C40 50 60 78 92 58S136 30 152 40" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/><path d="M8 70C40 50 60 78 92 58S136 30 152 40" fill="none" stroke="var(--card)" stroke-width="2" stroke-dasharray="6 6"/><g><path d="M80 52C80 52 62 34 62 22A18 18 0 0 1 98 22C98 34 80 52 80 52Z" fill="var(--coral)"/><circle cx="80" cy="22" r="7" fill="var(--card)"/></g><circle cx="36" cy="58" r="5" fill="var(--leaf)"/><circle cx="128" cy="40" r="5" fill="var(--leaf)"/><circle cx="112" cy="70" r="5" fill="var(--sun)"/></svg>`}
 ];
+{const m=document.getElementById('mail'),u='springmk22',d='gmail.com';m.href='mailto:'+u+'@'+d;m.textContent=u+'@'+d}
 document.getElementById('grid').innerHTML=P.map(p=>`<a class="card" href="${p.url}" style="--c:${p.c};--tint:${p.tint}"><div class="pic">${p.pic}</div><div class="body"><span class="addr">${p.addr}</span><h3>${p.name}</h3><p>${p.d}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><span class="go">들어가기 →</span></div></a>`).join('');
 }
 </script>
